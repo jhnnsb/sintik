@@ -33,6 +33,7 @@ class LokasiController extends Controller
     public function update(Request $request, Lokasi $lokasi)
     {
     $lokasi->update($request->validate($this->aturan));
+    \App\Models\Aset::rapikanSemua();
     return redirect()->route('lokasi.index')->with('success', 'Distrik diperbarui.');
     }
     public function destroy(Lokasi $lokasi)

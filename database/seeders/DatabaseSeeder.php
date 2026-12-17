@@ -17,12 +17,22 @@ class DatabaseSeeder extends Seeder
         User::create(['name' => 'Warga Distrik', 'email' => 'user@sintik.test',
             'password' => Hash::make('password123'), 'role' => 'user']);
 
-        $d1 = Lokasi::create(['nama' => 'Distrik 1', 'gedung' => 'Gedung A - Lab Komputer',
-        'penanggung_jawab' => 'Pak Andi']);
-        $d2 = Lokasi::create(['nama' => 'Distrik 2', 'gedung' => 'Gedung B - Ruang Server',
-        'penanggung_jawab' => 'Bu Rina']);
-        $d3 = Lokasi::create(['nama' => 'Distrik 3', 'gedung' => 'Gedung C - Lab Jaringan',
-        'penanggung_jawab' => 'Pak Budi']);
+        $d1 = Lokasi::create([
+        'nama' => 'Distrik 1',
+        'gedung' => 'Gedung Rektorat Universitas Andalas',
+        'penanggung_jawab' => 'Pengelola TI Rektorat',
+        ]);
+        $d2 = Lokasi::create([
+        'nama' => 'Distrik 2',
+        'gedung' => 'Gedung Fakultas Teknologi Informasi',
+        'penanggung_jawab' => 'Pengelola TI Fakultas',
+        ]);
+        $d3 = Lokasi::create([
+        'nama' => 'Distrik 3',
+        'gedung' => 'Gedung Perpustakaan Universitas Andalas',
+        'penanggung_jawab' => 'Pengelola TI Perpustakaan',
+        ]);
+
 
         $data = [
             ['TRB-D2-001', 'Server Rack Dell', 'server', '2019-03-10', 'baik', $d2->id],
@@ -38,5 +48,7 @@ class DatabaseSeeder extends Seeder
             Aset::create(['kode' => $kode, 'nama' => $nama, 'kategori' => $kat,
                 'tanggal_beli' => $tgl, 'kondisi' => $kondisi, 'lokasi_id' => $lok, 'status' => 'aktif']);
         }
+
+        Aset::rapikanSemua();
     }
 }

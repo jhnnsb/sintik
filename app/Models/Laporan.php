@@ -8,8 +8,18 @@ use Illuminate\Database\Eloquent\Model;
 class Laporan extends Model
 {
     protected $table = 'laporans';
-    protected $casts = ['tanggal_servis' => 'date'];
-    protected $fillable = ['aset_id', 'user_id', 'jenis', 'deskripsi', 'status', 'biaya', 'tanggal_servis'];
+
+    protected $fillable = [
+        'aset_id', 'user_id', 'jenis', 'deskripsi', 'status',
+        'biaya', 'tanggal_servis', 'tanggal_selesai_servis', 'ditinjau', 'ditinjau_pada', 'ditinjau_oleh', 'ditinjau_keterangan', 'ditinjau_status',
+    ];
+
+    protected $casts = [
+        'tanggal_servis' => 'date',
+        'tanggal_selesai_servis' => 'date',
+        'ditinjau' => 'boolean',
+        'ditinjau_pada' => 'datetime',
+    ];
 
     public function aset()
     {
